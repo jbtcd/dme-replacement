@@ -11,10 +11,10 @@ export function PlannerTemplate({
   printContent,
 }: PlannerTemplateProps) {
   return (
-    <div className="min-h-screen bg-slate-50/80 pb-28">
+    <div className="min-h-screen bg-slate-50/80 pb-32 sm:pb-28 print:min-h-0 print:bg-white print:pb-0">
       {header}
 
-      <main className="no-print mx-auto max-w-4xl space-y-6 px-4 pt-8 sm:px-6">
+      <main className="no-print mx-auto max-w-4xl space-y-5 px-3 pt-4 sm:space-y-6 sm:px-6 sm:pt-8">
         {stepper}
         {banner}
         {stepHeader}
@@ -25,7 +25,7 @@ export function PlannerTemplate({
       {modal}
 
       {printContent && (
-        <div className="print-only mx-auto max-w-4xl space-y-5">
+        <div className="print-only mx-auto max-w-4xl print:max-w-none">
           {printContent}
         </div>
       )}

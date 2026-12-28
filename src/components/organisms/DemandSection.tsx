@@ -45,7 +45,7 @@ export function DemandSection({
         description="Soll nur der aktive Bestand erhalten bleiben oder auf die volle Mitgliederzahl aufgestockt werden?"
         contentClassName="space-y-4 md:col-span-7"
       >
-        <div className="grid grid-cols-2 gap-2.5">
+        <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
           <ChoiceCard
             title="Bestandserhalt"
             description={`${formatInteger(counts.retainedCount + counts.replacedCount)} Geräte aus Bestand`}
@@ -54,59 +54,63 @@ export function DemandSection({
           />
           <ChoiceCard
             title="Ziel-Ausstattung"
-            description={`Auf ${formatInteger(config.targetMembers)} Geräte aufstocken`}
+            description={
+              config.targetMembers > 0
+                ? `Auf ${formatInteger(config.targetMembers)} Geräte aufstocken`
+                : 'Auf gewünschte Zielzahl aufstocken'
+            }
             selected={config.demandMode === 'target'}
             onSelect={() => onChange({ ...config, demandMode: 'target' })}
           />
         </div>
 
-        <div className="flex flex-wrap items-end gap-3">
-          <FormField
-            label="Mitglieder / Zielzahl"
-            htmlFor="target-members"
-            className="w-40"
-          >
-            <NumberInput
-              id="target-members"
-              min={0}
-              step={1}
-              integer
-              value={config.targetMembers}
-              onValueChange={(nextMembers) =>
-                onChange({ ...config, targetMembers: nextMembers })
-              }
-            />
-          </FormField>
+        {config.demandMode === 'target' && (
+          <div className="flex flex-wrap items-end gap-3">
+            <FormField
+              label="Mitglieder / Zielzahl"
+              htmlFor="target-members"
+              className="w-full sm:w-40"
+            >
+              <NumberInput
+                id="target-members"
+                min={0}
+                step={1}
+                integer
+                emptyWhenZero
+                placeholder="z. B. 100"
+                value={config.targetMembers}
+                onValueChange={(nextMembers) =>
+                  onChange({ ...config, targetMembers: nextMembers })
+                }
+              />
+            </FormField>
 
-          {config.demandMode === 'target' && (
-            <>
-              <FormField
-                label="Modell für Aufstockung"
-                htmlFor="expansion-model"
-                className="min-w-44 flex-1"
-              >
-                <Select
-                  id="expansion-model"
-                  value={config.expansionTargetModelId}
-                  options={aesTargetOptions}
-                  className="px-3"
-                  onChange={(event) =>
-                    onChange({
-                      ...config,
-                      expansionTargetModelId: event.target.value,
-                    })
-                  }
-                />
-              </FormField>
+            <FormField
+              label="Modell für Aufstockung"
+              htmlFor="expansion-model"
+              className="min-w-0 flex-1 basis-44"
+            >
+              <Select
+                id="expansion-model"
+                value={config.expansionTargetModelId}
+                options={aesTargetOptions}
+                className="px-3"
+                onChange={(event) =>
+                  onChange({
+                    ...config,
+                    expansionTargetModelId: event.target.value,
+                  })
+                }
+              />
+            </FormField>
 
-              {counts.expansionCount > 0 && (
-                <Badge variant="blue" size="md" tabularNums>
-                  +{formatInteger(counts.expansionCount)} neu
-                </Badge>
-              )}
-            </>
-          )}
-        </div>
+            {counts.expansionCount > 0 && (
+              <Badge variant="blue" size="md" tabularNums>
+                +{formatInteger(counts.expansionCount)} neu
+              </Badge>
+            )}
+          </div>
+        )}
       </FormRowSection>
 
       <FormRowSection
@@ -143,7 +147,7 @@ export function DemandSection({
           <FormField
             label="Anzahl"
             htmlFor="high-ric-count"
-            className="w-32"
+            className="w-full sm:w-32"
           >
             <NumberInput
               id="high-ric-count"
@@ -160,7 +164,7 @@ export function DemandSection({
           <FormField
             label="High-RIC-Modell"
             htmlFor="high-ric-model"
-            className="min-w-44 flex-1"
+            className="min-w-0 flex-1 basis-44"
           >
             <Select
               id="high-ric-model"
@@ -196,7 +200,11 @@ export function DemandSection({
         description="Zusätzliche Ersatzgeräte für Defekte oder Neuaufnahmen."
         contentClassName="flex flex-wrap items-end gap-3 md:col-span-7"
       >
-        <FormField label="Menge" htmlFor="reserve-value" className="w-28">
+        <FormField
+          label="Menge"
+          htmlFor="reserve-value"
+          className="min-w-24 flex-1 sm:w-28 sm:flex-none"
+        >
           <NumberInput
             id="reserve-value"
             min={0}
@@ -213,6 +221,7 @@ export function DemandSection({
           value={config.reserveMode}
           options={RESERVE_MODE_OPTIONS}
           variant="bordered"
+          className="h-10 sm:h-9"
           ariaLabel="Reserve-Einheit"
           onChange={(nextMode) => onChange({ ...config, reserveMode: nextMode })}
         />
@@ -222,7 +231,7 @@ export function DemandSection({
             <FormField
               label="Reserve-Modell"
               htmlFor="reserve-model"
-              className="min-w-40 flex-1"
+              className="min-w-0 flex-1 basis-40"
             >
               <Select
                 id="reserve-model"

@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import type { CalculationResult, CalculatorConfig } from '@/lib/types';
 
-export type SettingsTab = 'prices' | 'discount' | 'additional';
+export type SettingsTab = 'prices' | 'discount';
 
 export interface SettingsModalProps {
   readonly isOpen: boolean;
@@ -10,7 +10,6 @@ export interface SettingsModalProps {
   readonly result: CalculationResult;
   readonly pricesContent: ReactNode;
   readonly discountContent: ReactNode;
-  readonly additionalContent: ReactNode;
   readonly onReset: () => void;
   readonly onClose: () => void;
 }

@@ -27,8 +27,8 @@ export const DEFAULT_INVENTORY: readonly InventoryItem[] = [
   {
     id: 'boss-925',
     modelId: 'boss-925',
-    name: 'BOSS 925',
-    count: 143,
+    name: 'BOSS 925 V',
+    count: 10,
     alreadyAesPlusCount: 0,
     aesLicenseCapable: false,
     isHighRicCapable: false,
@@ -38,33 +38,11 @@ export const DEFAULT_INVENTORY: readonly InventoryItem[] = [
   {
     id: 'squad-x35',
     modelId: 'squad-x35',
-    name: 's.QUAD X35',
-    count: 111,
+    name: 's.QUAD X35 V',
+    count: 50,
     alreadyAesPlusCount: 0,
     aesLicenseCapable: true,
     isHighRicCapable: true,
-    action: 'license',
-    replacementModelId: 'squad-x16v',
-  },
-  {
-    id: 'boss-935',
-    modelId: 'boss-935',
-    name: 'BOSS 935',
-    count: 36,
-    alreadyAesPlusCount: 0,
-    aesLicenseCapable: true,
-    isHighRicCapable: false,
-    action: 'license',
-    replacementModelId: 'squad-x16v',
-  },
-  {
-    id: 'boss-915',
-    modelId: 'boss-915',
-    name: 'BOSS 915',
-    count: 8,
-    alreadyAesPlusCount: 0,
-    aesLicenseCapable: true,
-    isHighRicCapable: false,
     action: 'license',
     replacementModelId: 'squad-x16v',
   },
@@ -102,10 +80,10 @@ export const DEFAULT_CONFIG: CalculatorConfig = {
   reserveMode: 'percent',
   reserveValue: 0,
   reserveTargetModelId: 'squad-x16v',
-  targetMembers: 420,
+  targetMembers: 0,
   demandMode: 'maintain',
   expansionTargetModelId: 'squad-x16v',
-  highRicDemandCount: 25,
+  highRicDemandCount: 10,
   highRicTargetModelId: 'squad-x36v',
   useRetainedHighRicForDemand: true,
   targetModels: DEFAULT_TARGET_MODELS,
@@ -118,13 +96,14 @@ export interface PresetDefinition {
   readonly label: string;
   readonly shortLabel: string;
   readonly description: string;
+  readonly requiresTargetMembers?: boolean;
 }
 
 export const PRESET_DEFINITIONS: readonly PresetDefinition[] = [
   {
     id: 'minimal',
     label: 'Minimal',
-    shortLabel: 'Minimal (nur BOSS 925 neu)',
+    shortLabel: 'Minimal (nur BOSS 925 V neu)',
     description:
       'Nur nicht-AES+-fähige Geräte ersetzen, Rest per Lizenz umstellen',
   },
@@ -138,16 +117,17 @@ export const PRESET_DEFINITIONS: readonly PresetDefinition[] = [
   {
     id: 'replace-inventory',
     label: 'Bestand komplett neu',
-    shortLabel: 'Bestand neu (inkl. 25× X36)',
+    shortLabel: 'Bestand neu (inkl. 10× X36 V)',
     description:
-      'Gesamten Altbestand durch Neugeräte ersetzen inkl. 25× High-RIC (X36 V)',
+      'Gesamten Altbestand durch Neugeräte ersetzen inkl. 10× High-RIC (X36 V)',
   },
   {
-    id: 'full-420',
-    label: 'Vollausstattung 420 neu',
-    shortLabel: 'Vollausstattung 420 (inkl. 25× X36)',
+    id: 'full-target',
+    label: 'Vollausstattung (Zielzahl)',
+    shortLabel: 'Vollausstattung (Zielzahl)',
     description:
-      'Kompletterneuerung auf Ziel-Ausstattung 420 Geräte inkl. 25× High-RIC (X36 V)',
+      'Kompletterneuerung auf Ziel-Ausstattung inkl. 10× High-RIC (X36 V)',
+    requiresTargetMembers: true,
   },
 ] as const;
 
@@ -217,7 +197,7 @@ export const applyPresetToConfig = (
         ...current,
         demandMode: 'maintain',
         expansionTargetModelId: standardModelId,
-        highRicDemandCount: 25,
+        highRicDemandCount: 10,
         highRicTargetModelId: highRicModelId,
         useRetainedHighRicForDemand: true,
         inventory: current.inventory.map((item) => ({
@@ -227,13 +207,13 @@ export const applyPresetToConfig = (
         })),
       };
 
-    case 'full-420':
+    case 'full-target':
       return {
         ...current,
         demandMode: 'target',
-        targetMembers: 420,
+        targetMembers: current.targetMembers,
         expansionTargetModelId: standardModelId,
-        highRicDemandCount: 25,
+        highRicDemandCount: 10,
         highRicTargetModelId: highRicModelId,
         useRetainedHighRicForDemand: true,
         inventory: current.inventory.map((item) => ({

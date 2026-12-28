@@ -15,7 +15,7 @@ export function LicensePriceSection({
   const vatMultiplier = 1 + Math.max(0, config.vatRate) / 100;
 
   return (
-    <Card radius="xl" variant="embedded" className="p-5">
+    <Card radius="xl" variant="embedded" className="p-4 sm:p-5">
       <SectionHeader
         title="AES+ Upgrade- / Lizenzkosten je Altgerät"
         description="Gilt für alle Bestandsgeräte mit Aktion „Lizenz nachrüsten“"
@@ -26,7 +26,7 @@ export function LicensePriceSection({
         bordered={false}
         className="gap-4"
         rightSlot={
-          <div className="flex items-center gap-3">
+          <div className="flex w-full flex-wrap items-end justify-between gap-3 sm:w-auto sm:justify-start">
             <FormField
               label="Netto (€)"
               htmlFor="modal-license-price"
@@ -44,7 +44,7 @@ export function LicensePriceSection({
                 }
               />
             </FormField>
-            <div className="pt-5 text-xs text-slate-500 tabular-nums">
+            <div className="pb-2 text-xs text-slate-500 tabular-nums sm:pb-0 sm:pt-5">
               Brutto:{' '}
               <strong className="font-semibold text-slate-700">
                 {formatCurrency(config.licenseNetPrice * vatMultiplier)}

@@ -24,17 +24,17 @@ export function PlannerHeader({
 }: PlannerHeaderProps) {
   return (
     <header className="no-print sticky top-0 z-30 border-b border-slate-200/80 bg-white/90 backdrop-blur-sm">
-      <div className="mx-auto flex max-w-4xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
-        <div className="flex items-center gap-2.5">
-          <IconBadge variant="red" size="sm">
+      <div className="mx-auto flex max-w-4xl items-center justify-between gap-2 px-3 py-2.5 sm:gap-3 sm:px-6 sm:py-3">
+        <div className="flex min-w-0 items-center gap-2 sm:gap-2.5">
+          <IconBadge variant="red" size="sm" className="shrink-0">
             <Flame className="h-4 w-4" />
           </IconBadge>
-          <span className="text-sm font-bold tracking-tight text-slate-950">
+          <span className="truncate text-sm font-bold tracking-tight text-slate-950">
             DME AES+ Planer
           </span>
         </div>
 
-        <div className="flex items-center gap-1.5 sm:gap-2">
+        <div className="flex shrink-0 items-center gap-1 sm:gap-2">
           <SegmentedControl
             value={displayMode}
             options={DISPLAY_MODE_OPTIONS}
@@ -43,7 +43,14 @@ export function PlannerHeader({
             onChange={onDisplayModeChange}
           />
 
-          <Button variant="ghost" size="xs" onClick={onOpenSettings}>
+          <Button
+            variant="ghost"
+            size="xs"
+            className="min-h-9 min-w-9 justify-center sm:min-h-0 sm:min-w-0"
+            onClick={onOpenSettings}
+            aria-label="Preise und Einstellungen öffnen"
+            title="Preise & Setup"
+          >
             <Settings2 className="h-4 w-4" />
             <span className="hidden sm:inline">Preise &amp; Setup</span>
             {hasCustomSettingsBadge && (
@@ -54,7 +61,9 @@ export function PlannerHeader({
           <Button
             variant="ghost"
             size="xs"
+            className="min-h-9 min-w-9 justify-center sm:min-h-0 sm:min-w-0"
             onClick={onShareLink}
+            aria-label="Konfiguration als Link teilen"
             title="Konfiguration als Link teilen"
           >
             {shareCopied ? (

@@ -35,13 +35,16 @@ export function KpiCards({ result, displayMode }: KpiCardsProps) {
       `${formatCurrency(costs.licensesNet)} Netto`
     );
 
+  const hasTarget = counts.targetMembers > 0;
+
   return (
     <section
       aria-label="Kennzahlen"
-      className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4"
+      className="grid grid-cols-2 gap-2.5 sm:gap-3 lg:grid-cols-4"
     >
       <KpiCard
         variant="dark"
+        className="col-span-2 sm:col-span-1"
         label={`Gesamtkosten (${total.primaryLabel})`}
         value={formatCurrency(total.primary)}
         footer={`${total.secondaryLabel}: ${formatCurrency(total.secondary)} · MwSt. ${costs.vatRate} %`}
@@ -59,30 +62,45 @@ export function KpiCards({ result, displayMode }: KpiCardsProps) {
       <KpiCard
         label="AES+ Lizenzen"
         value={formatInteger(counts.licensedCount)}
-        unit="Nachrüstungen"
+        unit="Stk."
         footer={licenseFooter}
       />
 
-      <KpiCard
-        label="Abdeckungsgrad"
-        headerMeta={`${formatInteger(counts.activeFleetCount)} / ${formatInteger(counts.targetMembers)}`}
-        value={formatPercent(counts.coveragePercent)}
-        progressBar={
-          <ProgressBar
-            animated
-            segments={[
-              {
-                id: 'coverage',
-                percent: clampedCoverage,
-                colorClassName:
-                  counts.coveragePercent >= 100
-                    ? 'bg-emerald-500'
-                    : 'bg-slate-900',
-              },
-            ]}
-          />
-        }
-      />
+      {hasTarget ? (
+        <KpiCard
+          className="col-span-2 sm:col-span-1"
+          label="Abdeckungsgrad"
+          headerMeta={`${formatInteger(counts.activeFleetCount)} / ${formatInteger(counts.targetMembers)}`}
+          value={formatPercent(counts.coveragePercent)}
+          progressBar={
+            <ProgressBar
+              animated
+              segments={[
+                {
+                  id: 'coverage',
+                  percent: clampedCoverage,
+                  colorClassName:
+                    counts.coveragePercent >= 100
+                      ? 'bg-emerald-500'
+                      : 'bg-slate-900',
+                },
+              ]}
+            />
+          }
+        />
+      ) : (
+        <KpiCard
+          className="col-span-2 sm:col-span-1"
+          label="Flotte gesamt"
+          value={formatInteger(counts.activeFleetCount)}
+          unit="Stk."
+          footer={
+            counts.reserveCount > 0
+              ? `+${formatInteger(counts.reserveCount)} Reserve · 100 % AES+`
+              : '100 % AES+-fähig'
+          }
+        />
+      )}
     </section>
   );
 }

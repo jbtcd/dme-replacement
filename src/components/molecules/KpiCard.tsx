@@ -11,6 +11,7 @@ export function KpiCard({
   footerTitle,
   truncateFooter = false,
   progressBar,
+  className = '',
 }: KpiCardProps) {
   const isDark = variant === 'dark';
 
@@ -19,11 +20,11 @@ export function KpiCard({
       as="div"
       variant={isDark ? 'dark' : 'default'}
       printAvoidBreak
-      className="p-5"
+      className={`p-4 sm:p-5 ${className}`.trim()}
     >
       {headerMeta ? (
         <div
-          className={`flex items-center justify-between text-xs font-medium ${
+          className={`flex items-center justify-between gap-2 text-xs font-medium ${
             isDark ? 'text-slate-400' : 'text-slate-500'
           }`}
         >
@@ -41,9 +42,9 @@ export function KpiCard({
       )}
 
       {unit ? (
-        <div className="mt-1.5 flex items-baseline gap-2">
+        <div className="mt-1.5 flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
           <span
-            className={`text-2xl font-bold tracking-tight tabular-nums ${
+            className={`text-xl font-bold tracking-tight tabular-nums sm:text-2xl ${
               isDark ? 'text-white' : 'text-slate-950'
             }`}
           >
@@ -53,7 +54,7 @@ export function KpiCard({
         </div>
       ) : (
         <div
-          className={`mt-1.5 text-2xl font-bold tracking-tight tabular-nums ${
+          className={`mt-1.5 text-xl font-bold tracking-tight tabular-nums sm:text-2xl ${
             isDark ? 'text-white' : 'text-slate-950'
           }`}
         >

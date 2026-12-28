@@ -36,7 +36,7 @@ select {
 @media print {
   @page {
     size: A4 portrait;
-    margin: 12mm;
+    margin: 13mm 14mm 14mm 14mm;
   }
 
   * {
@@ -44,10 +44,21 @@ select {
     print-color-adjust: exact !important;
   }
 
+  html,
   body {
     background: #ffffff !important;
     color: #0f172a !important;
-    font-size: 10.5pt;
+    font-size: 10pt;
+    min-height: auto !important;
+  }
+
+  thead {
+    display: table-header-group;
+  }
+
+  tr {
+    break-inside: avoid;
+    page-break-inside: avoid;
   }
 
   .no-print {

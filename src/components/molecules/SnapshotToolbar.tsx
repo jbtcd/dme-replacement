@@ -25,8 +25,8 @@ export function SnapshotToolbar({
   };
 
   return (
-    <div className="no-print flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 px-6 py-4">
-      <div className="flex flex-wrap items-center gap-2">
+    <div className="no-print flex flex-col gap-2.5 border-b border-slate-100 px-4 py-3.5 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:gap-3 sm:px-6 sm:py-4">
+      <div className="flex items-center gap-2">
         <Input
           type="text"
           density="smallText"
@@ -39,11 +39,12 @@ export function SnapshotToolbar({
           }}
           placeholder="Name (z. B. Variante A)"
           disabled={isAtLimit}
-          className="w-48"
+          className="min-w-0 flex-1 sm:w-48 sm:flex-none"
         />
         <Button
           variant="primary"
           size="md"
+          className="h-10 shrink-0 sm:h-9"
           onClick={handleSave}
           disabled={isAtLimit}
         >
@@ -54,9 +55,14 @@ export function SnapshotToolbar({
         </Button>
       </div>
 
-      <Button variant="secondary" size="sm" onClick={onPopulatePresets}>
+      <Button
+        variant="secondary"
+        size="sm"
+        className="w-full justify-center sm:w-auto"
+        onClick={onPopulatePresets}
+      >
         <Sparkles className="h-3.5 w-3.5 text-red-600" />
-        <span>Alle 4 Presets laden</span>
+        <span>3 Presets laden</span>
       </Button>
     </div>
   );

@@ -149,7 +149,7 @@ export function TargetModelsSection({
             ).map((spec) => ({ value: spec.id, label: spec.name }));
 
           return (
-            <div key={model.id} className="space-y-1.5 px-5 py-3.5">
+            <div key={model.id} className="space-y-1.5 px-4 py-3.5 sm:px-5">
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-[minmax(0,1.25fr)_7.5rem_minmax(0,1.55fr)_2.25rem] sm:items-end">
                 <FormField label="AES+-Modell" labelVariant="uppercase">
                   <Select

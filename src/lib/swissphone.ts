@@ -11,10 +11,10 @@ export interface SwissphoneModelSpec {
 }
 
 export const SWISSPHONE_CATALOG: readonly SwissphoneModelSpec[] = [
-  // Ältere BOSS-Serie (nicht AES+-fähig)
+  // Ältere BOSS-Serie (nicht AES+-fähig, nur ältere Verschlüsselung / DiCal-IDEA)
   {
     id: 'boss-900',
-    name: 'BOSS 900',
+    name: 'BOSS 900 V',
     series: 'BOSS',
     aesCapable: false,
     isHighRic: false,
@@ -22,7 +22,7 @@ export const SWISSPHONE_CATALOG: readonly SwissphoneModelSpec[] = [
   },
   {
     id: 'boss-910',
-    name: 'BOSS 910',
+    name: 'BOSS 910 V',
     series: 'BOSS',
     aesCapable: false,
     isHighRic: false,
@@ -30,7 +30,7 @@ export const SWISSPHONE_CATALOG: readonly SwissphoneModelSpec[] = [
   },
   {
     id: 'boss-920',
-    name: 'BOSS 920',
+    name: 'BOSS 920 V',
     series: 'BOSS',
     aesCapable: false,
     isHighRic: false,
@@ -38,7 +38,7 @@ export const SWISSPHONE_CATALOG: readonly SwissphoneModelSpec[] = [
   },
   {
     id: 'boss-925',
-    name: 'BOSS 925',
+    name: 'BOSS 925 V',
     series: 'BOSS',
     aesCapable: false,
     isHighRic: false,
@@ -46,17 +46,17 @@ export const SWISSPHONE_CATALOG: readonly SwissphoneModelSpec[] = [
   },
   {
     id: 'boss-940',
-    name: 'BOSS 940',
+    name: 'BOSS 940 V',
     series: 'BOSS',
     aesCapable: false,
     isHighRic: false,
     defaultDescription: 'Ältere BOSS-Generation (kein AES+)',
   },
 
-  // AES+-fähige BOSS- & Hurricane-Modelle
+  // AES+-fähige BOSS- & Hurricane-Modelle (verschlüsselte V-Ausführungen)
   {
     id: 'boss-915',
-    name: 'BOSS 915',
+    name: 'BOSS 915 V',
     series: 'BOSS',
     aesCapable: true,
     isHighRic: false,
@@ -65,7 +65,7 @@ export const SWISSPHONE_CATALOG: readonly SwissphoneModelSpec[] = [
   },
   {
     id: 'boss-935',
-    name: 'BOSS 935',
+    name: 'BOSS 935 V',
     series: 'BOSS',
     aesCapable: true,
     isHighRic: false,
@@ -74,7 +74,7 @@ export const SWISSPHONE_CATALOG: readonly SwissphoneModelSpec[] = [
   },
   {
     id: 'hurricane-duo',
-    name: 'Hurricane DUO',
+    name: 'Hurricane DUO V',
     series: 'Hurricane',
     aesCapable: true,
     isHighRic: false,
@@ -82,10 +82,10 @@ export const SWISSPHONE_CATALOG: readonly SwissphoneModelSpec[] = [
     defaultDescription: 'Text- & Sprachmelder (AES+-fähig)',
   },
 
-  // s.QUAD-Serie (alle AES+-fähig)
+  // s.QUAD-Serie (alle verschlüsselt / V-Ausführungen, AES+-fähig)
   {
     id: 'squad-x15',
-    name: 's.QUAD X15',
+    name: 's.QUAD X15 V',
     series: 's.QUAD',
     aesCapable: true,
     isHighRic: false,
@@ -94,7 +94,7 @@ export const SWISSPHONE_CATALOG: readonly SwissphoneModelSpec[] = [
   },
   {
     id: 'squad-x35',
-    name: 's.QUAD X35',
+    name: 's.QUAD X35 V',
     series: 's.QUAD',
     aesCapable: true,
     isHighRic: true,
@@ -121,7 +121,7 @@ export const SWISSPHONE_CATALOG: readonly SwissphoneModelSpec[] = [
   },
   {
     id: 'squad-voice',
-    name: 's.QUAD Voice',
+    name: 's.QUAD Voice V',
     series: 's.QUAD',
     aesCapable: true,
     isHighRic: true,
@@ -130,7 +130,7 @@ export const SWISSPHONE_CATALOG: readonly SwissphoneModelSpec[] = [
   },
   {
     id: 'squad-atex',
-    name: 's.QUAD ATEX',
+    name: 's.QUAD ATEX V',
     series: 's.QUAD',
     aesCapable: true,
     isHighRic: true,
@@ -139,7 +139,7 @@ export const SWISSPHONE_CATALOG: readonly SwissphoneModelSpec[] = [
   },
   {
     id: 'squad-c35',
-    name: 's.QUAD C35',
+    name: 's.QUAD C35 V',
     series: 's.QUAD',
     aesCapable: true,
     isHighRic: true,
@@ -148,7 +148,7 @@ export const SWISSPHONE_CATALOG: readonly SwissphoneModelSpec[] = [
   },
   {
     id: 'squad-c45',
-    name: 's.QUAD C45',
+    name: 's.QUAD C45 V',
     series: 's.QUAD',
     aesCapable: true,
     isHighRic: true,
@@ -166,6 +166,13 @@ export const SWISSPHONE_SERIES_ORDER: readonly SwissphoneSeries[] = [
   'Hurricane',
 ] as const;
 
+const normalizeModelName = (name: string): string =>
+  name
+    .trim()
+    .toLowerCase()
+    .replace(/\s+/g, ' ')
+    .replace(/\s*v$/, '');
+
 export const findSwissphoneModelById = (
   id: string,
 ): SwissphoneModelSpec | undefined =>
@@ -174,8 +181,11 @@ export const findSwissphoneModelById = (
 export const findSwissphoneModelByName = (
   name: string,
 ): SwissphoneModelSpec | undefined => {
-  const normalized = name.trim().toLowerCase();
+  const normalized = normalizeModelName(name);
+  if (normalized.length === 0) {
+    return undefined;
+  }
   return SWISSPHONE_CATALOG.find(
-    (model) => model.name.toLowerCase() === normalized,
+    (model) => normalizeModelName(model.name) === normalized,
   );
 };

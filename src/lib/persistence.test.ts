@@ -70,11 +70,13 @@ describe('persistence and URL sharing', () => {
       ],
     });
 
-    // BOSS 925 filtered out of target models (not AES+-capable)
+    // BOSS 925 V filtered out of target models (not AES+-capable)
     expect(sanitized?.targetModels.map((m) => m.id)).toEqual(['squad-x16v']);
-    // Duplicate BOSS 925 deduplicated
+    // Duplicate BOSS 925 V deduplicated & normalized to encrypted V names
     expect(sanitized?.inventory.length).toBe(2);
+    expect(sanitized?.inventory[0]?.name).toBe('BOSS 925 V');
     expect(sanitized?.inventory[0]?.action).toBe('replace');
+    expect(sanitized?.inventory[1]?.name).toBe('s.QUAD X35 V');
     // alreadyAesPlusCount clamped to count (10)
     expect(sanitized?.inventory[1]?.alreadyAesPlusCount).toBe(10);
   });

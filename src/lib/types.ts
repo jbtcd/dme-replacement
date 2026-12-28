@@ -10,7 +10,7 @@ export type PresetId =
   | 'minimal'
   | 'squad-only'
   | 'replace-inventory'
-  | 'full-420';
+  | 'full-target';
 
 export interface TargetModel {
   readonly id: string;

@@ -9,7 +9,7 @@ export function TabBar<TId extends string = string>({
   onTabChange,
 }: TabBarProps<TId>) {
   return (
-    <div className="flex flex-wrap gap-1 border-b border-slate-200 bg-white px-6 pt-2">
+    <div className="flex flex-nowrap gap-1 overflow-x-auto border-b border-slate-200 bg-white px-4 pt-2 sm:px-6">
       {tabs.map((tab) => {
         const isActive = tab.id === activeTab;
         return (
@@ -17,7 +17,7 @@ export function TabBar<TId extends string = string>({
             key={tab.id}
             type="button"
             onClick={() => onTabChange(tab.id)}
-            className={`inline-flex items-center gap-1.5 border-b-2 px-3 py-2.5 text-xs font-semibold transition-colors ${
+            className={`inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap border-b-2 px-3 py-2.5 text-xs font-semibold transition-colors ${
               isActive
                 ? 'border-red-600 text-red-700'
                 : 'border-transparent text-slate-600 hover:text-slate-900'

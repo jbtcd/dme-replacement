@@ -15,6 +15,8 @@ export interface NumberInputProps {
   readonly fontWeight?: NumberInputWeight;
   readonly title?: string;
   readonly ariaLabel?: string;
+  readonly placeholder?: string;
+  readonly emptyWhenZero?: boolean;
   readonly disabled?: boolean;
   readonly className?: string;
 }

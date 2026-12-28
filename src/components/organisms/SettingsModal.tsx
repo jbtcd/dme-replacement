@@ -1,6 +1,6 @@
 'use client';
 
-import { Euro, Percent, Receipt, Settings2 } from 'lucide-react';
+import { Euro, Percent, Settings2 } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { Button } from '@/components/atoms/Button';
 import { ModalDialog } from '@/components/molecules/ModalDialog';
@@ -16,7 +16,6 @@ export function SettingsModal({
   result,
   pricesContent,
   discountContent,
-  additionalContent,
   onReset,
   onClose,
 }: SettingsModalProps) {
@@ -42,16 +41,6 @@ export function SettingsModal({
         config.discountPercent > 0 ? `−${config.discountPercent}%` : undefined,
       badgeVariant: 'emeraldStrong',
     },
-    {
-      id: 'additional',
-      label: 'Nebenkosten',
-      icon: <Receipt className="h-3.5 w-3.5" />,
-      badge:
-        config.additionalCosts.length > 0
-          ? String(config.additionalCosts.length)
-          : undefined,
-      badgeVariant: 'neutralCount',
-    },
   ];
 
   return (
@@ -59,7 +48,7 @@ export function SettingsModal({
       isOpen={isOpen}
       titleId="settings-modal-title"
       title="Preise & Einstellungen"
-      subtitle="Melderkosten, AES+ Upgrade-Lizenz, Rabatt, MwSt. & Nebenkosten"
+      subtitle="Melderkosten, AES+ Upgrade-Lizenz, Rabatt & MwSt."
       icon={<Settings2 className="h-4 w-4" />}
       closeAriaLabel="Einstellungen schließen"
       onClose={onClose}
@@ -97,7 +86,6 @@ export function SettingsModal({
     >
       {activeTab === 'prices' && pricesContent}
       {activeTab === 'discount' && discountContent}
-      {activeTab === 'additional' && additionalContent}
     </ModalDialog>
   );
 }

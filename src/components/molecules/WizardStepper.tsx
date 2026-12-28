@@ -11,9 +11,14 @@ export function WizardStepper<TId extends string = string>({
 }: WizardStepperProps<TId>) {
   const currentStepIndex = steps.findIndex((step) => step.id === activeStepId);
 
+  const mobileGridClass =
+    steps.length === 3 ? 'grid-cols-3' : 'grid-cols-4';
+
   return (
     <nav aria-label={ariaLabel}>
-      <ol className="flex items-center justify-between gap-2">
+      <ol
+        className={`grid ${mobileGridClass} gap-1 sm:flex sm:items-center sm:justify-between sm:gap-2`}
+      >
         {steps.map((step, index) => {
           const isCurrent = step.id === activeStepId;
           const isPast = index < currentStepIndex;
@@ -21,13 +26,17 @@ export function WizardStepper<TId extends string = string>({
           return (
             <li
               key={step.id}
-              className="flex flex-1 items-center last:flex-none"
+              className="flex sm:flex-1 sm:items-center sm:last:flex-none"
             >
               <button
                 type="button"
                 onClick={() => onSelectStep(step.id)}
                 aria-current={isCurrent ? 'step' : undefined}
-                className="group inline-flex items-center gap-2 text-left"
+                className={`group flex w-full flex-col items-center justify-center gap-1 rounded-xl px-1 py-1.5 text-center transition-colors sm:w-auto sm:flex-row sm:gap-2 sm:rounded-none sm:p-0 sm:text-left ${
+                  isCurrent
+                    ? 'bg-white shadow-2xs ring-1 ring-slate-200/80 sm:bg-transparent sm:shadow-none sm:ring-0'
+                    : ''
+                }`}
               >
                 <span
                   className={`inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-xs font-semibold transition-colors ${
@@ -41,7 +50,7 @@ export function WizardStepper<TId extends string = string>({
                   {isPast ? <Check className="h-3.5 w-3.5" /> : step.number}
                 </span>
                 <span
-                  className={`text-xs font-semibold transition-colors ${
+                  className={`text-[11px] font-semibold transition-colors sm:text-xs ${
                     isCurrent
                       ? 'text-slate-950'
                       : 'text-slate-400 group-hover:text-slate-700'

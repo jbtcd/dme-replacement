@@ -6,15 +6,21 @@ export function StepHeader({
   actions,
 }: StepHeaderProps) {
   return (
-    <div className="flex flex-wrap items-end justify-between gap-4 pt-2">
-      <div>
-        <h1 className="text-2xl font-bold tracking-tight text-slate-950">
+    <div className="flex flex-wrap items-end justify-between gap-3 pt-1 sm:gap-4 sm:pt-2">
+      <div className="min-w-0">
+        <h1 className="text-xl font-bold tracking-tight text-slate-950 sm:text-2xl">
           {heading}
         </h1>
-        <p className="mt-1 text-sm text-slate-500">{description}</p>
+        <p className="mt-1 text-xs leading-relaxed text-slate-500 sm:text-sm">
+          {description}
+        </p>
       </div>
 
-      {actions && <div className="flex items-center gap-2">{actions}</div>}
+      {actions && (
+        <div className="flex w-full items-center gap-2 sm:w-auto">
+          {actions}
+        </div>
+      )}
     </div>
   );
 }

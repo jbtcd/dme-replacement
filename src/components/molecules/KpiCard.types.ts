@@ -12,4 +12,5 @@ export interface KpiCardProps {
   readonly footerTitle?: string;
   readonly truncateFooter?: boolean;
   readonly progressBar?: ReactNode;
+  readonly className?: string;
 }

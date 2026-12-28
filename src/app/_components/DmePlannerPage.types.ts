@@ -1,6 +1,6 @@
 import type { CalculatorConfig } from '@/lib/types';
 
-export type WizardStepId = 'inventory' | 'goal' | 'result' | 'compare';
+export type WizardStepId = 'inventory' | 'goal' | 'result';
 
 export interface WizardStepDefinition {
   readonly id: WizardStepId;

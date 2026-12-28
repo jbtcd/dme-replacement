@@ -10,9 +10,10 @@ const FOCUS_CLASSES: Record<InputFocusTone, string> = {
 };
 
 const DENSITY_CLASSES: Record<InputDensity, string> = {
-  compact: 'px-3 py-1.5 text-sm',
-  default: 'h-9 px-3 text-sm',
-  smallText: 'h-9 px-3 text-xs placeholder:text-slate-400 disabled:bg-slate-100',
+  compact: 'px-3 py-2 text-base sm:py-1.5 sm:text-sm',
+  default: 'h-10 px-3 text-base sm:h-9 sm:text-sm',
+  smallText:
+    'h-10 px-3 text-base placeholder:text-slate-400 disabled:bg-slate-100 sm:h-9 sm:text-xs',
 };
 
 export function Input({

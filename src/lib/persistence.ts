@@ -16,7 +16,7 @@ import type {
   TargetModel,
 } from './types';
 
-export const STORAGE_KEY_CONFIG = 'dme-aes-calculator-config-v2';
+export const STORAGE_KEY_CONFIG = 'dme-aes-calculator-config-v4';
 export const STORAGE_KEY_SNAPSHOTS = 'dme-aes-calculator-snapshots-v2';
 export const URL_CONFIG_PARAM = 'cfg';
 
@@ -385,7 +385,7 @@ export const loadSnapshotsFromStorage = (): readonly ScenarioSnapshot[] => {
         };
       })
       .filter((item): item is ScenarioSnapshot => item !== null)
-      .slice(0, 4);
+      .slice(0, 3);
   } catch {
     return [];
   }
@@ -400,7 +400,7 @@ export const saveSnapshotsToStorage = (
   try {
     window.localStorage.setItem(
       STORAGE_KEY_SNAPSHOTS,
-      JSON.stringify(snapshots.slice(0, 4)),
+      JSON.stringify(snapshots.slice(0, 3)),
     );
   } catch {
     // Ignore storage quota / private mode errors gracefully

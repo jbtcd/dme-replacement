@@ -101,7 +101,7 @@ export function InventorySection({
 
   return (
     <Card noPrint overflowHidden>
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 px-6 py-4">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 px-4 py-3.5 sm:gap-3 sm:px-6 sm:py-4">
         <div className="text-sm text-slate-600 tabular-nums">
           <strong className="font-semibold text-slate-950">
             {formatInteger(result.counts.inventoryTotal)} Meldeempfänger
@@ -130,7 +130,7 @@ export function InventorySection({
 
       <div className="divide-y divide-slate-100">
         {config.inventory.length === 0 ? (
-          <div className="px-6 py-10 text-center text-sm text-slate-400">
+          <div className="px-4 py-10 text-center text-sm text-slate-400 sm:px-6">
             Noch kein Bestand eingetragen.
           </div>
         ) : (
@@ -163,17 +163,38 @@ export function InventorySection({
             return (
               <div
                 key={item.id}
-                className="grid grid-cols-1 gap-3 px-6 py-4 transition-colors hover:bg-slate-50/50 md:grid-cols-[minmax(0,1.55fr)_5.25rem_6.5rem_minmax(0,1.4fr)_minmax(0,1.2fr)_2.25rem] md:items-start"
+                className="grid grid-cols-2 gap-3 px-4 py-4 transition-colors hover:bg-slate-50/50 sm:px-6 md:grid-cols-[minmax(0,1.55fr)_5.25rem_6.5rem_minmax(0,1.4fr)_minmax(0,1.2fr)_2.25rem] md:items-start"
               >
-                <FormField label="Meldertyp" labelVariant="uppercaseMobile">
-                  <Select
-                    value={item.modelId}
-                    groups={modelGroups}
-                    className="font-medium"
-                    onChange={(event) =>
-                      handleModelChange(item.id, event.target.value)
-                    }
-                  />
+                <div className="col-span-2 md:col-span-1">
+                  <div className="flex items-end gap-2 md:block">
+                    <FormField
+                      label="Meldertyp"
+                      labelVariant="uppercaseMobile"
+                      className="min-w-0 flex-1"
+                    >
+                      <Select
+                        value={item.modelId}
+                        groups={modelGroups}
+                        className="font-medium"
+                        onChange={(event) =>
+                          handleModelChange(item.id, event.target.value)
+                        }
+                      />
+                    </FormField>
+
+                    <div className="shrink-0 md:hidden">
+                      <Button
+                        variant="iconDangerBordered"
+                        size="iconMd"
+                        className="h-10 w-10 border-slate-200 text-slate-400"
+                        onClick={() => handleDeleteItem(item.id)}
+                        aria-label={`${item.name} entfernen`}
+                        title="Modell entfernen"
+                      >
+                        <Trash2 className="h-4 w-4" />
+                      </Button>
+                    </div>
+                  </div>
 
                   <div className="mt-1.5 flex flex-wrap gap-1.5">
                     <Badge
@@ -187,7 +208,7 @@ export function InventorySection({
                       <Badge variant="blue">High-RIC</Badge>
                     )}
                   </div>
-                </FormField>
+                </div>
 
                 <FormField label="Anzahl" labelVariant="uppercaseMobile">
                   <NumberInput
@@ -232,13 +253,21 @@ export function InventorySection({
                       }
                     />
                   ) : (
-                    <div className="flex h-9 items-center px-1 text-xs text-slate-300">
+                    <div className="flex h-10 items-center px-1 text-xs text-slate-300 sm:h-9">
                       —
                     </div>
                   )}
                 </FormField>
 
-                <FormField label="Maßnahme" labelVariant="uppercaseMobile">
+                <FormField
+                  label="Maßnahme"
+                  labelVariant="uppercaseMobile"
+                  className={
+                    effectiveAction === 'replace'
+                      ? 'col-span-1'
+                      : 'col-span-2 md:col-span-1'
+                  }
+                >
                   <Select
                     value={effectiveAction}
                     options={actionOptions}
@@ -255,7 +284,15 @@ export function InventorySection({
                   />
                 </FormField>
 
-                <FormField label="Ziel-Modell" labelVariant="uppercaseMobile">
+                <FormField
+                  label="Ziel-Modell"
+                  labelVariant="uppercaseMobile"
+                  className={
+                    effectiveAction === 'replace'
+                      ? 'col-span-1'
+                      : 'hidden md:block'
+                  }
+                >
                   {effectiveAction === 'replace' ? (
                     <Select
                       value={item.replacementModelId}
@@ -274,7 +311,7 @@ export function InventorySection({
                   )}
                 </FormField>
 
-                <div className="flex justify-end">
+                <div className="hidden justify-end md:flex">
                   <Button
                     variant="iconDanger"
                     size="iconMd"
@@ -291,9 +328,10 @@ export function InventorySection({
         )}
       </div>
 
-      <div className="border-t border-slate-100 px-6 py-3">
+      <div className="border-t border-slate-100 px-4 py-3 sm:px-6">
         <Button
           variant="textSubtle"
+          className="min-h-9 sm:min-h-0"
           onClick={handleAddItem}
           disabled={!nextAvailableModel}
         >

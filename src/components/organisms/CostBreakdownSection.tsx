@@ -20,9 +20,32 @@ export function CostBreakdownSection({
     displayMode,
   );
 
+  const formatDeviceDetails = (
+    breakdown: (typeof newDeviceLines)[number]['breakdown'],
+  ): string =>
+    [
+      breakdown.fromReplacement > 0
+        ? `${formatInteger(breakdown.fromReplacement)} Ersatz`
+        : null,
+      breakdown.fromExpansion > 0
+        ? `${formatInteger(breakdown.fromExpansion)} Aufstockung`
+        : null,
+      breakdown.fromHighRicUpgrade > 0
+        ? `${formatInteger(breakdown.fromHighRicUpgrade)} High-RIC`
+        : null,
+      breakdown.fromHighRicAdditional > 0
+        ? `${formatInteger(breakdown.fromHighRicAdditional)} High-RIC Zusatz`
+        : null,
+      breakdown.fromReserve > 0
+        ? `${formatInteger(breakdown.fromReserve)} Reserve`
+        : null,
+    ]
+      .filter((part): part is string => Boolean(part))
+      .join(' · ');
+
   return (
     <Card overflowHidden printAvoidBreak>
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 px-6 py-4">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 px-4 py-3.5 sm:px-6 sm:py-4">
         <h3 className="text-sm font-semibold text-slate-950">
           Stückliste &amp; Kostenaufschlüsselung
         </h3>
@@ -34,7 +57,115 @@ export function CostBreakdownSection({
         </span>
       </div>
 
-      <div className="overflow-x-auto">
+      {/* Mobile stacked card list (zero horizontal scrolling) */}
+      <div className="divide-y divide-slate-100 tabular-nums sm:hidden">
+        {newDeviceLines.map((line) => {
+          const listGross = line.listNetTotal * vatMultiplier;
+          const details = formatDeviceDetails(line.breakdown);
+
+          return (
+            <div key={line.modelId} className="px-4 py-3.5">
+              <div className="flex items-start justify-between gap-3">
+                <div className="min-w-0">
+                  <div className="font-medium text-slate-900">
+                    {line.modelName}
+                  </div>
+                  {details && (
+                    <div className="mt-0.5 text-xs text-slate-400">
+                      {details}
+                    </div>
+                  )}
+                </div>
+                <div className="shrink-0 text-right text-sm font-semibold text-slate-900">
+                  {formatCurrency(isGross ? listGross : line.listNetTotal)}
+                </div>
+              </div>
+              <div className="mt-1.5 flex items-center justify-between text-xs text-slate-500">
+                <span>
+                  {formatInteger(line.count)} Stk. ×{' '}
+                  {formatCurrency(line.unitNetPrice)} netto
+                </span>
+                <span className="text-[11px] text-slate-400">
+                  {isGross ? 'Brutto' : 'Netto'}
+                </span>
+              </div>
+            </div>
+          );
+        })}
+
+        {costs.newDevicesDiscountNet > 0 && (
+          <div className="flex items-center justify-between gap-3 bg-emerald-50/40 px-4 py-3 text-sm">
+            <span className="font-medium text-emerald-800">
+              Rabatt auf Neugeräte ({costs.discountPercent} %)
+            </span>
+            <span className="shrink-0 font-semibold text-emerald-700">
+              −
+              {formatCurrency(
+                isGross
+                  ? costs.newDevicesDiscountGross
+                  : costs.newDevicesDiscountNet,
+              )}
+            </span>
+          </div>
+        )}
+
+        {licenseLines.map((line) => (
+          <div key={line.inventoryId} className="px-4 py-3.5">
+            <div className="flex items-start justify-between gap-3">
+              <div className="min-w-0">
+                <div className="font-medium text-slate-900">
+                  AES+ Lizenz · {line.modelName}
+                </div>
+                <div className="mt-0.5 text-xs text-slate-400">
+                  {line.alreadyAesPlusCount > 0
+                    ? `Nachrüstung (${formatInteger(line.alreadyAesPlusCount)} bereits mit AES+)`
+                    : 'Bestandsgerät nachrüsten'}
+                </div>
+              </div>
+              <div className="shrink-0 text-right text-sm font-semibold text-slate-900">
+                {formatCurrency(isGross ? line.grossTotal : line.netTotal)}
+              </div>
+            </div>
+            <div className="mt-1.5 flex items-center justify-between text-xs text-slate-500">
+              <span>
+                {formatInteger(line.count)} Stk. ×{' '}
+                {formatCurrency(line.unitNetPrice)} netto
+              </span>
+              <span className="text-[11px] text-slate-400">
+                {isGross ? 'Brutto' : 'Netto'}
+              </span>
+            </div>
+          </div>
+        ))}
+
+        {additionalCostLines.map((line) => (
+          <div key={line.id} className="px-4 py-3.5">
+            <div className="flex items-start justify-between gap-3">
+              <div className="min-w-0">
+                <div className="font-medium text-slate-900">{line.name}</div>
+                <div className="mt-0.5 text-xs text-slate-400">
+                  Einmalige Nebenkosten
+                </div>
+              </div>
+              <div className="shrink-0 text-right text-sm font-semibold text-slate-900">
+                {formatCurrency(isGross ? line.grossTotal : line.netTotal)}
+              </div>
+            </div>
+            <div className="mt-1.5 flex items-center justify-between text-xs text-slate-500">
+              <span>
+                {formatInteger(line.quantity)} ×{' '}
+                {formatCurrency(line.unitNetPrice)} netto
+              </span>
+              <span className="text-[11px] text-slate-400">
+                {isGross ? 'Brutto' : 'Netto'}
+              </span>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      {/* Desktop & tablet table */}
+      <div className="hidden overflow-x-auto sm:block">
         <table className="w-full min-w-[540px] border-collapse text-left text-sm">
           <thead>
             <tr className="border-b border-slate-100 bg-slate-50/70 text-[11px] font-semibold tracking-wide text-slate-400 uppercase">
@@ -50,25 +181,7 @@ export function CostBreakdownSection({
           <tbody className="divide-y divide-slate-100 tabular-nums">
             {newDeviceLines.map((line) => {
               const listGross = line.listNetTotal * vatMultiplier;
-              const details = [
-                line.breakdown.fromReplacement > 0
-                  ? `${formatInteger(line.breakdown.fromReplacement)} Ersatz`
-                  : null,
-                line.breakdown.fromExpansion > 0
-                  ? `${formatInteger(line.breakdown.fromExpansion)} Aufstockung`
-                  : null,
-                line.breakdown.fromHighRicUpgrade > 0
-                  ? `${formatInteger(line.breakdown.fromHighRicUpgrade)} High-RIC`
-                  : null,
-                line.breakdown.fromHighRicAdditional > 0
-                  ? `${formatInteger(line.breakdown.fromHighRicAdditional)} High-RIC Zusatz`
-                  : null,
-                line.breakdown.fromReserve > 0
-                  ? `${formatInteger(line.breakdown.fromReserve)} Reserve`
-                  : null,
-              ]
-                .filter((part): part is string => Boolean(part))
-                .join(' · ');
+              const details = formatDeviceDetails(line.breakdown);
 
               return (
                 <tr key={line.modelId}>
@@ -161,8 +274,8 @@ export function CostBreakdownSection({
         </table>
       </div>
 
-      <div className="border-t border-slate-200 bg-slate-50/70 px-6 py-4 tabular-nums">
-        <div className="ml-auto max-w-xs space-y-1.5 text-xs text-slate-500">
+      <div className="border-t border-slate-200 bg-slate-50/70 px-4 py-4 tabular-nums sm:px-6">
+        <div className="w-full space-y-1.5 text-xs text-slate-500 sm:ml-auto sm:max-w-xs">
           <div className="flex justify-between">
             <span>Zwischensumme Netto</span>
             <span className="font-medium text-slate-700">

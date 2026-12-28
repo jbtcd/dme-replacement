@@ -1,4 +1,4 @@
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import type { RootLayoutProps } from './layout.types';
 import './globals.css';
 
@@ -6,6 +6,12 @@ export const metadata: Metadata = {
   title: 'DME AES+ Umstellungsplaner · Freiwillige Feuerwehr',
   description:
     'Interaktive Kalkulation und Bedarfsplanung für die Umstellung Digitaler Meldeempfänger (DME) auf AES+ Verschlüsselung.',
+};
+
+export const viewport: Viewport = {
+  width: 'device-width',
+  initialScale: 1,
+  viewportFit: 'cover',
 };
 
 export default function RootLayout({ children }: RootLayoutProps) {

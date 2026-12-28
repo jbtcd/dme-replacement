@@ -15,7 +15,7 @@ export function Select({
 }: SelectProps) {
   return (
     <select
-      className={`h-9 w-full rounded-lg border border-slate-200 bg-white px-2.5 text-sm text-slate-900 focus:outline-none ${FOCUS_CLASSES[focusTone]} ${className}`.trim()}
+      className={`h-10 w-full rounded-lg border border-slate-200 bg-white px-2.5 text-base text-slate-900 focus:outline-none sm:h-9 sm:text-sm ${FOCUS_CLASSES[focusTone]} ${className}`.trim()}
       {...rest}
     >
       {groups?.map((group) => (

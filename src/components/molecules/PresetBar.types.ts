@@ -2,6 +2,7 @@ export interface PresetBarOption<TId extends string = string> {
   readonly id: TId;
   readonly label: string;
   readonly description?: string;
+  readonly disabled?: boolean;
 }
 
 export interface PresetBarProps<TId extends string = string> {

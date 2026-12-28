@@ -58,8 +58,9 @@ export function AdditionalCostsSection({
 
   return (
     <Card
-      radius="xl"
-      variant={embedded ? 'embedded' : 'subtle'}
+      radius={embedded ? 'xl' : '2xl'}
+      variant={embedded ? 'embedded' : 'default'}
+      overflowHidden
       noPrint={!embedded}
     >
       <SectionHeader
@@ -171,7 +172,7 @@ export function AdditionalCostsSection({
         </div>
       )}
 
-      <div className="flex flex-wrap items-center gap-2 border-t border-slate-100 bg-slate-50/60 px-5 py-3">
+      <div className="flex flex-wrap items-center gap-2 border-t border-slate-100 bg-slate-50/60 px-4 py-3 sm:px-5">
         <Button
           variant="secondarySoft"
           className="px-3 py-1.5"
@@ -181,7 +182,7 @@ export function AdditionalCostsSection({
           <span>Posten hinzufügen</span>
         </Button>
 
-        <span className="mx-1 text-slate-300">|</span>
+        <span className="mx-1 hidden text-slate-300 sm:inline">|</span>
 
         {SUGGESTED_ADDITIONAL_COSTS.map((suggestion) => (
           <Button

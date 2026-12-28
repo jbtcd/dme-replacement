@@ -22,11 +22,18 @@ export function NumberInput({
   fontWeight = 'semibold',
   title,
   ariaLabel,
+  placeholder,
+  emptyWhenZero = false,
   disabled,
   className = '',
 }: NumberInputProps) {
   const handleChange = (event: ChangeEvent<HTMLInputElement>): void => {
-    const parsed = Number(event.target.value) || 0;
+    const raw = event.target.value.trim();
+    if (raw === '') {
+      onValueChange(min);
+      return;
+    }
+    const parsed = Number(raw) || 0;
     const normalized = integer ? Math.round(parsed) : parsed;
     const lowerBounded = Math.max(min, normalized);
     const bounded =
@@ -41,7 +48,8 @@ export function NumberInput({
       min={min}
       max={max}
       step={step}
-      value={value}
+      value={emptyWhenZero && value === 0 ? '' : value}
+      placeholder={placeholder}
       onChange={handleChange}
       focusTone={focusTone}
       density={density}
